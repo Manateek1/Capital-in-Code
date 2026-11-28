@@ -1,5 +1,5 @@
 .cic003-page .cic003-intro-grid { grid-template-columns: 1.1fr .9fr; }
-.cic003-page .project-code, .cic003-page .section-label, .cic003-page .chart-section h2 { letter-spacing: normal; }
+.cic003-page .project-code, .cic003-page .section-label { letter-spacing: normal; }
 .cic003-page .cic003-orbit { min-height: 240px; position: relative; }
 .cic003-orbit i, .cic003-orbit b { position: absolute; display: block; border: 1.5px solid #123675; border-radius: 50%; }
 .cic003-orbit i { width: 205px; height: 205px; top: 10px; right: 20%; }

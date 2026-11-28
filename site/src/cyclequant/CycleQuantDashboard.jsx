@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link } from "react-router-dom";
 import {
   Area,
   AreaChart,
@@ -58,19 +58,6 @@ function EmptyState() {
 
 function LoadingState() {
   return <div className="cq-loading" role="status"><span /><p>Loading the audit journal…</p></div>;
-}
-
-function DashboardHeader() {
-  return <header className="site-header cq-header">
-    <Link className="wordmark" to="/">Capital in Code <img className="mark" src="/brand-mark.png" alt="" aria-hidden="true" /></Link>
-    <nav aria-label="Primary navigation">
-      <NavLink to="/projects/cic-001-overnight-effect">CIC-001</NavLink>
-      <NavLink to="/projects/cic-002-cyclequant">CycleQuant</NavLink>
-      <NavLink to="/methods">Methods</NavLink>
-      <NavLink to="/about">About</NavLink>
-    </nav>
-    <a className="github-link" href="https://github.com/Manateek1/Capital-in-Code" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-  </header>;
 }
 
 function AccountStatusStrip({ account, decision }) {
@@ -331,10 +318,9 @@ export default function CycleQuantDashboard() {
       document.removeEventListener("visibilitychange", onVisible);
     };
   }, []);
-  if (error) return <div className="cq-app"><DashboardHeader /><div className="cq-fatal"><b>Dashboard data is unavailable.</b><span>{error}</span><Link to="/">Return to Capital in Code</Link></div></div>;
-  if (!data) return <div className="cq-app"><DashboardHeader /><LoadingState /></div>;
+  if (error) return <div className="cq-app"><div className="cq-fatal"><b>Dashboard data is unavailable.</b><span>{error}</span><Link to="/">Return to Capital in Code</Link></div></div>;
+  if (!data) return <div className="cq-app"><LoadingState /></div>;
   return <div className="cq-app">
-    <DashboardHeader />
     <main className="cq-main" id="overview">
       <div className="cq-intro"><div><p className="cq-eyebrow">CIC-002 · CYCLEQUANT</p><h1>A Bitcoin paper account, open to inspection.</h1><p className="cq-intro-summary">Daily decisions, paper trades, and results from a rules-based portfolio.</p></div><div><p>CycleQuant checks market conditions once a day and decides how much of a small test portfolio to hold in Bitcoin. Alpaca carries out the paper trades. The account snapshot below is checked against the recorded fills.</p><a className="cq-text-link" href={PROJECT_REPORT} target="_blank" rel="noreferrer">Read the project report <span aria-hidden="true">→</span></a><small>{data.disclaimer}</small></div></div>
       <div className="cq-page-nav"><a href="#overview">Overview</a><a href="#journal">Decision journal</a><a href="#methodology">Method</a><span>Last evaluated {data.summary.last_evaluated_at ? `${formatDate(data.summary.last_evaluated_at, { hour: "2-digit", minute: "2-digit", hour12: false })} UTC` : "—"}{data._source === "demo" ? " · DEMO DATA" : ""}</span></div>

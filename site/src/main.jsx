@@ -49,7 +49,7 @@ function Footer() {
 }
 
 function Layout({ children }) {
-  return <><Header /><main>{children}</main><Footer /></>;
+  return <><main>{children}</main><Footer /></>;
 }
 
 function LinkArrow({ children, ...props }) {
@@ -189,6 +189,29 @@ function About() {
 
 function NotFound() { return <Layout><section className="not-found"><h1>Page not found.</h1><LinkArrow to="/">Return home</LinkArrow></section></Layout>; }
 
-function App() { return <Routes><Route path="/" element={<Home />} /><Route path="/projects/cic-001-overnight-effect" element={<Project />} /><Route path="/projects/cic-002-cyclequant" element={<React.Suspense fallback={<div className="route-loading">Loading CycleQuant…</div>}><CycleQuantDashboard /></React.Suspense>} /><Route path="/projects/cic-003-yield-curve" element={<React.Suspense fallback={<div className="route-loading">Loading CIC-003…</div>}><Layout><YieldCurvePage /></Layout></React.Suspense>} /><Route path="/methods" element={<Methods />} /><Route path="/about" element={<About />} /><Route path="*" element={<NotFound />} /></Routes>; }
+function App() {
+  return (
+    <>
+      <Header />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/projects/cic-001-overnight-effect" element={<Project />} />
+        <Route path="/projects/cic-002-cyclequant" element={
+          <React.Suspense fallback={<div className="route-loading">Loading CycleQuant…</div>}>
+            <CycleQuantDashboard />
+          </React.Suspense>
+        } />
+        <Route path="/projects/cic-003-yield-curve" element={
+          <React.Suspense fallback={<div className="route-loading">Loading CIC-003…</div>}>
+            <Layout><YieldCurvePage /></Layout>
+          </React.Suspense>
+        } />
+        <Route path="/methods" element={<Methods />} />
+        <Route path="/about" element={<About />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </>
+  );
+}
 
 createRoot(document.getElementById("root")).render(<React.StrictMode><BrowserRouter><App /></BrowserRouter></React.StrictMode>);

@@ -261,6 +261,13 @@ caveats in a public-facing format.
   available in real time, the episode windows are not independent, and the
   study makes no causal, forecast, or investment claim.
 
+### Site typography and navigation — 2026-11-27
+
+- Use the fonts' default spacing for headings and the wordmark. Keep the
+  existing positive spacing on labels where specified.
+- All routes share the primary navigation. CIC-003 is directly accessible
+  from CycleQuant, and the navigation wraps on narrow screens.
+
 ### CIC-002 reliability, truth-in-reporting, and site design — 2026-09-22
 
 - Dillon's priority is a continuously operating Alpaca **paper** bot whose
